@@ -56,6 +56,7 @@ function Bubble({
   typing: boolean;
 }) {
   const dark = tone === "dark";
+  const setOpen = useChatStore((s) => s.setOpen);
 
   if (message.role === "user") {
     return (
@@ -91,6 +92,7 @@ function Bubble({
             <Link
               key={p.id}
               href={`/productos/${p.slug}`}
+              onClick={() => setOpen(false)}
               className="group flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-card p-2.5 text-ink transition-colors hover:border-accent"
             >
               <div className="aspect-[4/3] overflow-hidden rounded-lg bg-white">
